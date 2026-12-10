@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You've got a mail</title>
+<meta property="og:title" content="You've got a mail">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Special+Elite&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a gift being opened
+   IDEA: a sealed letter on a table; the wax seal turns slowly, waiting
+   PICTURE: the real envelope, layered so its flap lifts and the card rises out
+   COLOUR and TYPE: warm stone ground, burgundy wax, grey and burgundy confetti; Amiri
+   LAYOUT: one object centred on one screen */
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#f53b35;--soft:#617cb7;--ivory:#ffffff;--sky:#b4c8ed;--sun:#fcbb08}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.4 "Nanum Pen Script","Comic Sans MS",cursive;overflow:hidden;-webkit-tap-highlight-color:transparent}
+main{display:grid;justify-items:center;align-content:end;gap:clamp(16px,3vh,30px);padding:16px 16px max(7vh,24px);width:100%;min-height:100%}
+.stage{position:relative;width:min(92vw,580px,calc(46vh*1.312));aspect-ratio:1010/770;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+.stage.gone{transform:translateY(40vh) scale(.85);opacity:0}
+.layer{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage{cursor:pointer}.body{z-index:3;filter:drop-shadow(0 14px 18px rgba(120,80,50,.14))}
+.flapwrap{position:absolute;inset:0;z-index:4;transform-origin:50% 0;transform:perspective(1400px) rotateX(0);transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,0,.2,1)}
+.flapwrap>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flapback{clip-path:polygon(0.00% 0.00%,100.00% 0.00%,100.00% 2.86%,99.31% 7.27%,61.98% 54.55%,50.30% 61.04%,39.21% 54.55%,0.99% 7.79%,0.00% 3.90%);background:linear-gradient(#e9dcc3,#f4ecdc);transform:rotateX(180deg)}
+.open .flapwrap{transform:perspective(1400px) rotateX(180deg)}
+.flapwrap.behind{z-index:1}
+.seal{position:absolute;left:40.99%;top:46.23%;width:18.02%;height:22.86%;z-index:5;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;animation:spin 7s linear infinite;transform-origin:50% 50%}
+.seal img{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 5px rgba(110,40,30,.3));pointer-events:none}
+.seal:hover{animation-duration:3s}
+.seal:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.seal::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:1.5px solid rgba(181,71,58,.4);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.open .seal{animation:pop .7s cubic-bezier(.3,0,.4,1) forwards;pointer-events:none}
+.open .seal::after{display:none}
+@keyframes pop{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(1.25)}100%{transform:rotate(540deg) scale(0);opacity:0}}
+.card{position:absolute;z-index:2;left:27%;top:9%;width:46%;aspect-ratio:1000/1354;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#f3f2ee url(card.jpg) center/cover;transition:transform 1s cubic-bezier(.3,.1,.2,1)}
+.rise .card{transform:translateY(-58%)}
+.title,.hint{margin:0;color:var(--ink);text-align:center;line-height:1;transition:opacity .4s,transform .4s}
+.title{font-weight:400;font-size:clamp(50px,10vw,88px);transform:rotate(-3deg)}
+.hint{font-size:clamp(28px,5vw,38px);color:var(--soft);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media (max-aspect-ratio:3/4){main{padding-bottom:20vh}}
+main.opened .title,main.opened .hint{opacity:0;animation:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.final{position:fixed;z-index:10;margin:0;border-radius:10px;border:6px solid var(--ivory);outline:2px solid var(--sky);outline-offset:-1px;box-shadow:0 22px 50px rgba(97,124,183,.25);background:#f3f2ee url(card.jpg) center/cover;cursor:pointer}
+.again{position:fixed;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:inherit;font-size:24px;min-height:44px;padding:6px 22px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--soft);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+.again.on{opacity:1;pointer-events:auto}
+.again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.again{display:none}
+.bar{position:fixed;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .6s}
+.bar.on{opacity:1;pointer-events:auto}
+.btn{font:inherit;font-size:26px;line-height:1;min-height:46px;padding:8px 24px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--soft);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(245,59,53,.25)}
+.btn.sm{font-size:22px;min-height:44px;padding:6px 18px}
+.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.view{position:fixed;inset:0;z-index:25;background:#fff;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:safe center;justify-items:center;gap:clamp(18px,4vh,36px);padding:72px 16px 40px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.view h2{margin:0;font-weight:400;font-size:clamp(50px,10vw,84px);line-height:1;color:var(--ink);transform:rotate(-2deg);text-align:center}
+.back{position:fixed;top:14px;left:14px;z-index:26}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px);width:min(100%,880px)}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:10px;padding:clamp(10px,2.4vw,22px) clamp(6px,1.6vw,18px) clamp(12px,2vw,18px);border-radius:22px;background:#fff;border:1.5px solid #e7ecf7;box-shadow:0 10px 30px rgba(97,124,183,.12);transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;animation:in .6s backwards}
+.tile:nth-child(2){animation-delay:.1s}.tile:nth-child(3){animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px rgba(97,124,183,.2)}
+.ic{width:100%;aspect-ratio:1;display:grid;place-items:center}
+.ic img{max-width:86%;max-height:86%;object-fit:contain;display:block;filter:drop-shadow(0 6px 8px rgba(60,70,100,.12))}
+.ic img.cam{max-width:92%}
+.tile b{font-weight:400;font-size:clamp(28px,5vw,44px);line-height:1;color:var(--ink)}
+.tile:nth-child(2) b{color:var(--soft)}
+.head{display:grid;justify-items:center;gap:6px}
+.head img{height:clamp(90px,16vh,140px);width:auto}
+.frame{width:min(92vw,760px);background:#fff;border-radius:18px;padding:12px;border:1.5px solid #e7ecf7;box-shadow:0 18px 44px rgba(97,124,183,.16)}
+.frame:has(video){width:auto;max-width:92vw}.frame video{width:auto;max-width:100%;height:min(62vh,640px)}.frame.sq{width:min(86vw,460px)}
+.frame video,.frame img{display:block;max-height:62vh;border-radius:10px;background:#111;object-fit:contain}
+.frame img{width:100%;background:#f6f7fb}
+.empty{margin:0;padding:48px 16px;text-align:center;font-size:30px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.note{font-size:20px;color:var(--soft);text-align:center;margin:0}
+.note.err{color:var(--ink)}
+.paper{width:min(92vw,640px);min-height:44vh;background:#fffefb;background-image:repeating-linear-gradient(transparent 0 35px,#e5ebf7 35px 36px);border-radius:6px;padding:34px clamp(20px,5vw,44px) 40px;box-shadow:0 18px 44px rgba(97,124,183,.16),0 1px 0 #eee;font:clamp(19px,2.7vw,22px)/36px "Amiri",serif;color:#2e3550;text-align:right;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.paper .caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+textarea,.field{font:18px/1.6 "Amiri","Special Elite",serif;width:min(92vw,640px);min-height:240px;padding:16px;border-radius:12px;border:1.5px solid var(--sky);color:#2e3550;resize:vertical}
+.field{min-height:0;height:48px}
+.box{width:clamp(170px,34vw,270px);cursor:pointer;border:0;background:none;padding:0;animation:wiggle 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.box img{width:100%;display:block;filter:drop-shadow(0 14px 18px rgba(60,70,100,.18))}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-6deg)}72%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}84%{transform:rotate(3deg)}}
+.box.boom{animation:boom .7s cubic-bezier(.3,0,.5,1) forwards}
+@keyframes boom{40%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(0) rotate(20deg);opacity:0}}
+.reveal{display:grid;justify-items:center;gap:16px;animation:in .7s backwards}
+.reveal p{margin:0;max-width:640px;text-align:center;font:clamp(22px,3.4vw,30px)/1.5 "Amiri",serif;color:var(--soft);white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:520px){.tile{border-radius:16px}.btn{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.tile,.box{animation:none}.seal,.seal::after{animation:none}.flapwrap,.card,.stage{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<main id="main">
+  <h1 class="title" dir="ltr">You've got a mail</h1>
+  <div class="stage" id="stage">
+    <div class="card" id="card" aria-hidden="true"></div>
+    <img class="layer body" src="body.webp" alt="ظرف مغلق بختم من الشمع العنابي">
+    <div class="flapwrap" id="flap">
+      <img src="flap.webp" alt="">
+      <div class="flapback"></div>
+    </div>
+    <button class="seal" id="seal" aria-label="افتح الرسالة"><img src="seal.webp" alt=""></button>
+  </div>
+  <p class="hint" dir="ltr">click the envelope to open</p>
+</main>
+<canvas id="fx"></canvas>
+<div class="bar" id="bar" dir="ltr"><button class="btn sm" id="again" dir="ltr">← back</button><button class="btn main" id="next" dir="ltr">open your gifts →</button></div>
+
+<section class="view" id="v-gifts" dir="ltr" aria-label="choose your gift">
+  <button class="btn sm back" id="toCard">← back</button>
+  <h2>choose your gift</h2>
+  <div class="gifts">
+    <button class="tile" data-go="v-video"><span class="ic"><img class="cam" src="ic-cam.webp" alt=""></span><b>video</b></button>
+    <button class="tile" data-go="v-letter"><span class="ic"><img src="ic-type.webp" alt=""></span><b>letter</b></button>
+    <button class="tile" data-go="v-surprise"><span class="ic"><img src="ic-gift.webp" alt=""></span><b>surprise</b></button>
+  </div>
+</section>
+
+<section class="view" id="v-video" dir="ltr">
+  <button class="btn sm back" data-go="v-gifts">← back</button>
+  <div class="head"><img src="ic-cam.webp" alt=""><h2>video</h2></div>
+  <div class="frame"><video id="vid" controls playsinline preload="auto"><source src="video.mp4#t=0.1" type="video/mp4"><source src="video.mov#t=0.1" type="video/quicktime"><source src="video.mov#t=0.1"></video></div>
+</section>
+
+<section class="view" id="v-letter" dir="ltr">
+  <button class="btn sm back" data-go="v-gifts">← back</button>
+  <div class="head"><img src="ic-type.webp" alt=""><h2>letter</h2></div>
+  <div class="paper" id="paper" dir="rtl" title="tap to show it all"></div>
+  <p class="note" id="skip">tap the letter to show it all</p>
+</section>
+
+<section class="view" id="v-surprise" dir="ltr">
+  <button class="btn sm back" data-go="v-gifts">← back</button>
+  <h2>surprise</h2>
+  <button class="box" id="box" aria-label="open the surprise"><img src="ic-gift.webp" alt=""></button>
+  <p class="note" id="boxHint">tap the gift</p>
+  <div class="reveal" id="reveal" hidden><div class="frame sq"><img src="surprise.jpg" alt="the surprise"></div></div>
+</section>
+
+<script type="text/plain" id="letterSrc">إلى من اصطفاه قلبي: حبيبي مصطفى
+أكتب "حبيبي" بابتسامة غبطة وارتياح، ابتسامة تستشعر كل حرف في حبيبي.
+عامك سعيد مليء بالحب والخير والسماحة اللي تشبهك.
+أكتب تهنئتي لك وأنا أتمنى لو تميم برغوثي يخفف أنانية ويعيرني لغته وقوته في التعبير حتى أصف وأسطر أعذب السطور وأكتب أكثر الأبوذيات إثارة، لكن متاعي كما قيل "فيض عاطفة"
+كل سنة وإنت طيب وجنتل وكاتب مبدع وبشمهندس فنان ومواطن صالح🤣❤️ ، كل سنة وإنت حبيبي المستحوذ على قلبي.
+ممتنة لوجودك الدافي بقربي، ممتنة لابتساماتك اللي تسعدني، ممتنة للحظات اللي تشاركني اياها، تدويناتك،صورك دايم، وصور المصعد، ڤيديوهاتك وإنت تتكلم، نكاتك -عقبال ما نضيف حرف زيادة للكلمة-، لهج(اتك) وكل أيامي معك.
+
+مو من عادتي احتكار وحصر السعادة لكن أقولها اليوم وبكل تحيز: أتمنى أشوفك أسعد إنسان في العالم.
+
+أحبك وأحب اليوم والساعة اللي جيت فيهم
+تعيش أعوام ممدودة بالهنا والسعادة وأعيش وأهنيك، ونعيش واحنا حبايب.</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const main=$('#main'),stage=$('#stage'),seal=$('#seal'),flap=$('#flap'),card=$('#card'),again=$('#again'),cv=$('#fx'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// palette: seal wine, ivory paper, blush and a whisper of champagne foil
+const PAL=[['#f53b35','#c4231e'],['#f53b35','#c4231e'],['#fcbb08','#d69a00'],['#fcbb08','#d69a00'],['#b4c8ed','#8ea6d8'],['#617cb7','#465f97'],['#fffdf9','#e9ded2'],['#fffdf9','#e9ded2']];
+let parts=[],raf=0,dpr=1,final=null,busy=false;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+size();addEventListener('resize',()=>{size();if(final)place(final)});
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const KINDS=['petal','petal','petal','heart','heart','ribbon','sparkle','sparkle','sequin','foil'];
+function burst(x,y,n,spread,power=1){
+  for(let i=0;i<n;i++){
+    const a=rnd(-Math.PI/2-spread,-Math.PI/2+spread),v=rnd(5,15)*power,k=pick(KINDS);
+    let col=pick(PAL);
+    if(k==='sparkle')col=pick([['#fcbb08','#fff'],['#fcbb08','#fff'],['#b4c8ed','#fff']]);
+    if(k==='ribbon')col=pick([PAL[0],PAL[2],PAL[4],PAL[5]]);
+    parts.push({k,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:k==='ribbon'?rnd(26,40):k==='sparkle'?rnd(6,11):rnd(10,17),
+      r:rnd(0,6.28),vr:rnd(-.08,.08),t:rnd(0,6.28),vt:rnd(.05,.13),c:col,life:0,sway:rnd(.4,1.3),ph:rnd(0,6.28),drag:rnd(.965,.982)});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function heart(s){ctx.beginPath();ctx.moveTo(0,s*.35);ctx.bezierCurveTo(-s*.9,-s*.2,-s*.45,-s*.85,0,-s*.35);ctx.bezierCurveTo(s*.45,-s*.85,s*.9,-s*.2,0,s*.35);ctx.fill()}
+function petal(s){ctx.beginPath();ctx.moveTo(0,-s*.6);ctx.bezierCurveTo(s*.55,-s*.35,s*.45,s*.4,0,s*.6);ctx.bezierCurveTo(-s*.45,s*.4,-s*.55,-s*.35,0,-s*.6);ctx.fill()}
+function star(s){ctx.beginPath();for(let i=0;i<8;i++){const rr=i%2?s*.28:s,a=i*Math.PI/4;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill()}
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of parts){
+    p.life++;p.vy+=.16;p.vx*=p.drag;p.vy*=p.drag;const term=p.k==='sparkle'?1.4:p.k==='ribbon'?2.6:1.9;if(p.vy>term)p.vy=term;
+    p.x+=p.vx+Math.sin(p.life*.035+p.ph)*p.sway;p.y+=p.vy;p.r+=p.vr+Math.sin(p.life*.03+p.ph)*.01;p.t+=p.vt;
+    const flip=Math.cos(p.t),face=flip>0?p.c[0]:p.c[1];
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    const edge=face==='#fffdf9'||face==='#e9ded2';
+    if(edge){ctx.shadowColor='rgba(97,124,183,.35)';ctx.shadowBlur=3}
+    ctx.fillStyle=face;
+    if(p.k==='ribbon'){
+      ctx.scale(1,.75+.25*Math.abs(flip));ctx.strokeStyle=face;ctx.lineWidth=2.6;ctx.lineCap='round';ctx.beginPath();
+      for(let i=0;i<=14;i++){const yy=-p.s/2+p.s*i/14,xx=Math.sin(i*.75+p.life*.12+p.ph)*4.5;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+    }else if(p.k==='sparkle'){
+      const tw=.55+.45*Math.abs(Math.sin(p.life*.09+p.ph));ctx.globalAlpha=tw;ctx.fillStyle=p.c[0];star(p.s*tw);
+    }else{
+      ctx.scale(1,Math.max(.08,Math.abs(flip)));
+      if(p.k==='heart')heart(p.s);else if(p.k==='petal')petal(p.s*1.3);
+      else if(p.k==='sequin'){const g=ctx.createRadialGradient(-p.s*.2,-p.s*.2,0,0,0,p.s*.55);g.addColorStop(0,'#fff');g.addColorStop(.35,face);g.addColorStop(1,p.c[1]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,p.s*.5,0,6.29);ctx.fill()}
+      else{ctx.fillRect(-p.s*.45,-p.s*.3,p.s*.9,p.s*.6);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-p.s*.45,-p.s*.3,p.s*.9,p.s*.14)}
+    }
+    ctx.restore();
+  }
+  parts=parts.filter(p=>p.y<innerHeight+50);
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf)ctx.clearRect(0,0,innerWidth,innerHeight);
+}
+function place(el){
+  const vw=innerWidth,vh=innerHeight,ratio=1354/1000;
+  let h=Math.min(vh-150,vw*.92*ratio),w=h/ratio;
+  Object.assign(el.style,{width:w+'px',height:h+'px',left:(vw-w)/2+'px',top:Math.max(16,(vh-h-80)/2)+'px'});
+}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,60):ms));
+async function open(){
+  if(busy)return;busy=true;
+  const sr=seal.getBoundingClientRect();
+  stage.classList.add('open');main.classList.add('opened');
+  burst(sr.left+sr.width/2,sr.top+sr.height/2,120,1.0,1.05);
+  await wait(480);flap.classList.add('behind');
+  await wait(520);stage.classList.add('rise');
+  await wait(1000);
+  const r=card.getBoundingClientRect();
+  final=document.createElement('figure');final.className='final';final.setAttribute('role','img');
+  final.setAttribute('aria-label','بطاقة عيد ميلاد: Happy 27th Birthday — سنة حلوة يا جميل، سنة حلوة يا حبيب');
+  document.body.appendChild(final);place(final);
+  const f=final.getBoundingClientRect();
+  card.style.visibility='hidden';stage.classList.add('gone');
+  final.animate([{transform:`translate(${r.left-f.left}px,${r.top-f.top}px) scale(${r.width/f.width})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:reduce?1:1100,easing:'cubic-bezier(.3,.1,.15,1)'});
+  await wait(900);
+  await wait(700);bar.classList.add('on');busy=false;
+}
+
+/* ---------- gifts ---------- */
+const bar=$('#bar'),views=[...document.querySelectorAll('.view')];
+let LETTER=$('#letterSrc').textContent.trim();
+fetch('letter.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&!/^<!doctype|<html/i.test(t))LETTER=t}).catch(()=>{});
+function go(id){
+  views.forEach(v=>v.classList.toggle('on',v.id===id));
+  const cur=id&&document.getElementById(id);if(cur)cur.scrollTop=0;
+  bar.classList.toggle('on',!id&&!!final);
+  if(id==='v-letter')typeLetter();
+  if(id==='v-surprise')resetBox();
+  if(id!=='v-video')$('#vid').pause();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#next').addEventListener('click',()=>{if(final)final.style.display='none';go('v-gifts')});
+$('#toCard').addEventListener('click',()=>{if(final)final.style.display='';go(null)});
+let typing=0,tnode=null;
+function finish(){clearInterval(typing);if(tnode)tnode.data=LETTER;$('#skip').hidden=true}
+function typeLetter(){
+  const p=$('#paper');clearInterval(typing);p.textContent='';$('#skip').hidden=false;
+  const chars=[...LETTER];let i=0;const caret=document.createElement('span');caret.className='caret';
+  tnode=document.createTextNode('');p.append(tnode,caret);
+  if(reduce)return finish();
+  typing=setInterval(()=>{tnode.data+=chars[i++]||'';if(i%12===0)caret.scrollIntoView({block:'nearest'});if(i>=chars.length)finish()},28);
+}
+$('#paper').addEventListener('click',finish);
+function resetBox(){const b=$('#box');b.classList.remove('boom');b.hidden=false;$('#boxHint').hidden=false;$('#reveal').hidden=true}
+$('#box').addEventListener('click',async()=>{
+  const b=$('#box'),r=b.getBoundingClientRect();
+  b.classList.add('boom');$('#boxHint').hidden=true;
+  burst(r.left+r.width/2,r.top+r.height/2,140,1.2,1.1);
+  await wait(650);b.hidden=true;$('#reveal').hidden=false;
+});
+stage.addEventListener('click',open);
+again.addEventListener('click',()=>{
+  if(busy)return;
+  bar.classList.remove('on');final&&final.remove();final=null;go(null);
+  card.style.visibility='';
+  stage.classList.remove('gone','rise');flap.classList.remove('behind');
+  setTimeout(()=>{stage.classList.remove('open');main.classList.remove('opened')},50);
+});
+}
+</script>
+
+</body>
+</html>
